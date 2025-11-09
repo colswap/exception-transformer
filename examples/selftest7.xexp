@@ -1,0 +1,9 @@
+(* examples/XSelfTest7A.xexp -- e1 + (raise e2) *)
+(100 + (raise 1)) handle v (v + 20)
+(* 100 평가 후 raise 1 발생. v=1. 결과 1+20=21 *)
+(* Output : 21 *)
+
+(* examples/XSelfTest7B.xexp -- (raise e1) + e2 *)
+((raise 1) + 100) handle v (v + 20)
+(* raise 1 발생. +100은 평가되지 않음. v=1. 결과 1+20=21 *)
+(* Output : 21 *)

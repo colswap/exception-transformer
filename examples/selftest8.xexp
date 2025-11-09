@@ -1,0 +1,14 @@
+(* examples/XSelfTest8.xexp *)
+(rec sum_or_raise n =>
+  ifp (n + (-1)) (* n > 1 인 경우 *)
+  then (n + (sum_or_raise (n + (-1)))) (* 곱셈 대신 덧셈 사용 *)
+  else (ifp n then (raise 99) else 0) (* n=1이면 raise 99, n=0이면 0 *)
+) 3 handle exc (exc + 1)
+(*
+  sum_or_raise(3) -> 3 + sum_or_raise(2)
+  sum_or_raise(2) -> 2 + sum_or_raise(1)
+  sum_or_raise(1) -> raise 99
+  예외 99가 잡힘. exc = 99.
+  결과: 99 + 1 = 100
+*)
+(* Output : 100 *)

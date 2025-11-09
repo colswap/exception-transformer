@@ -1,0 +1,5 @@
+(* examples/XSelfTest5.xexp *)
+( (fn f => (f 0) + 1000 (* f가 예외를 던지면 +1000은 실행되지 않아야 함 *))
+  (fn x => ifp x then x else (raise (x+1))) (* x=0일 때, 0+1=1을 raise *)
+) handle exc_val (exc_val + 10) (* exc_val=1. 결과 1+10=11 *)
+(* Output : 11 *)

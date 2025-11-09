@@ -1,0 +1,8 @@
+(* examples/XSelfTest15.xexp *)
+( ( ( ( (raise 1) (* 가장 안쪽 *)
+        handle a (a+10) (* a=1, 결과 11 *)
+      ) + (raise 100)   (* 11 + (raise 100) -> raise 100 (단락 평가) *)
+    ) handle b (b+1000) (* b=100, 결과 1100 *)
+  ) + (raise 10000) (* 1100 + (raise 10000) -> raise 10000 (단락 평가) *)
+) handle c (c+100000) (* c=10000, 결과 110000 *)
+(* Output : 110000 *)

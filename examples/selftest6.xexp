@@ -1,0 +1,3 @@
+(* examples/XSelfTest6.xexp *)
+(raise 1) handle x (raise (x+10)) (* x=1. 핸들러가 raise 11 실행. 이 11은 처리되지 않음 *)
+(* Output : 2025 *)

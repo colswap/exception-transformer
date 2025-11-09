@@ -1,0 +1,19 @@
+(* examples/XSelfTest12.xexp *)
+(fn doit =>
+  ( (doit 3) handle outer_x (outer_x + 100) ) (* 외부 핸들러 *)
+)
+(fn n => (* doit 함수 *)
+  ifp (n + (-2)) (* n > 2 ? *)
+  then ( (raise (n+10)) handle inner_x (inner_x + 1) ) (* 내부 핸들러. n=3 -> raise 13 -> inner_x=13. 핸들러 결과 13+1=14. 이 값 14가 (doit 3)의 결과가 됨. *)
+  else (raise n) (* n <= 2 라면 해당 n을 raise *)
+)
+(*
+  doit(3) 호출. n=3.
+  n > 2 조건 참.
+  (raise (3+10)) handle inner_x (inner_x+1) 실행.
+  raise 13 발생, 내부 핸들러가 잡음. inner_x = 13. 핸들러 몸통 (13+1) = 14.
+  따라서 (doit 3)의 결과값은 14 (예외가 아님).
+  외부 핸들러는 활성화되지 않음.
+  최종 결과: 14
+*)
+(* Output : 14 *)

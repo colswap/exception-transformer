@@ -1,0 +1,5 @@
+(* examples/XSelfTest3.xexp *)
+( (raise 1) handle x
+    ( (raise (x+10)) handle y (y+100) ) (* x=1. 내부에서 raise 11. y=11. y+100=111 *)
+) + 5
+(* Output : 116 *)

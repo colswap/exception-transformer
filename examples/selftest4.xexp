@@ -1,0 +1,6 @@
+(* examples/XSelfTest4.xexp *)
+( ( (fn z => ifp z then (raise z) else 0) 1 (* raises 1 *)
+    (* raise를 호출한 함수 바로 바깥에는 핸들러가 없음 *)
+  ) handle x (x+10) (* 이 핸들러가 1을 잡아야 함. x=1. 결과 11 *)
+) handle y (y+100) (* 이 외부 핸들러는 사용되지 않아야 함 *)
+(* Output : 11 *)

@@ -1,0 +1,4 @@
+(* examples/XSelfTest10.xexp *)
+(raise 123) handle x ( (fn y => y+y) 5 )
+(* 핸들러의 x는 123을 받지만 사용하지 않음. 핸들러 몸통은 (5+5)=10을 계산. *)
+(* Output : 10 *)

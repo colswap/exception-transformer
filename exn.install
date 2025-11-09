@@ -1,0 +1,11 @@
+lib: [
+  "_build/install/default/lib/exn/META"
+  "_build/install/default/lib/exn/dune-package"
+  "_build/install/default/lib/exn/opam"
+]
+bin: [
+  "_build/install/default/bin/exn"
+]
+doc: [
+  "_build/install/default/doc/exn/README.md"
+]

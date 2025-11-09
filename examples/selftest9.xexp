@@ -1,0 +1,11 @@
+(* examples/XSelfTest9.xexp *)
+(raise 10) handle x ( (fn x => x + 1) (x + x) )
+(*
+  바깥쪽 핸들러의 x = 10.
+  안쪽 표현식: (fn inner_x => inner_x + 1) (바깥_x + 바깥_x)
+              = (fn inner_x => inner_x + 1) (10 + 10)
+              = (fn inner_x => inner_x + 1) 20
+  inner_x = 20.
+  결과 = 20 + 1 = 21
+*)
+(* Output : 21 *)

@@ -1,0 +1,17 @@
+(* examples/XSelfTest14.xexp *)
+( ( (fn y => ( (fn z => raise (y+z)) 10 ))
+    handle x (x + x) (* x * 2 대신 x + x 로 수정 *)
+  ) 1
+) handle outer_ex (outer_ex + 100)
+(*
+  바깥 함수에 y=1 전달.
+  실행되는 표현식: ( ( (fn z => raise (1+z)) 10 ) handle x (x + x) )
+  안쪽 함수 (fn z => raise (1+z))가 10에 적용됨.
+  결과적으로 raise (1+10) 즉, raise 11 발생.
+  handle x (x+x) 구문이 예외 11을 잡음. x는 11이 됨.
+  핸들러 몸통 x+x 는 11+11 = 22.
+  이 값 22가 핸들러를 포함한 표현식의 정상 결과값이 됨.
+  바깥쪽 outer_ex 핸들러는 활성화되지 않음.
+  최종 결과: 22.
+*)
+(* Output : 22 *)

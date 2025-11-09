@@ -1,0 +1,5 @@
+(* examples/XSelfTest2.xexp *)
+( ( (raise 1) handle x (raise (x+10)) ) (* 내부 핸들러: x=1, raise (1+10=11) 실행 *)
+  handle y (y+100)                      (* 외부 핸들러: y=11, 11+100 = 111 *)
+) + 5
+(* Output : 116 *)

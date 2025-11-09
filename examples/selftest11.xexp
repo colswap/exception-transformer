@@ -1,0 +1,4 @@
+(* examples/XSelfTest11.xexp *)
+ifp (raise 7) then 100 else 200 handle ex_val (ex_val + 3)
+(* 조건식에서 raise 7 발생. ex_val = 7. 결과: 7+3 = 10 *)
+(* Output : 10 *)
